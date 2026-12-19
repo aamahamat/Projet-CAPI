@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "projet": "Bibliothèque en ligne",
+  "regle": "moyenne",
+  "joueurs": [
+    "Steve",
+    "Abakar",
+    "Lachand"
+  ],
+  "fonctionnalites": [
+    {
+      "id": "F1",
+      "titre": "Rechercher un livre par titre",
+      "difficulte": 5
+    },
+    {
+      "id": "F2",
+      "titre": "Emprunter un livre disponible",
+      "difficulte": null
+    },
+    {
+      "id": "F3",
+      "titre": "Recevoir un rappel avant la date de retour",
+      "difficulte": null
+    }
+  ],
+  "index_courant": 1,
+  "tour": 2
+}
