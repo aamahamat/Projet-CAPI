@@ -27,6 +27,13 @@
 - **Ce que nous avons vérifié** : que le workflow n'a pas changé et que la logique derrière reste la même.
 - **Ce que nous avons changé ou rejeté, et pourquoi** : nous avons changé les couleurs et les positions, car les couleurs ne correspondaient pas et le contraste ne tenait pas.
 
+- ### 2026-11-21 : Modification interface(app.js/app.css)
+
+- **Demande (résumé fidèle)** : Modifie le l'interface de l'application afin que ce soit plus ergonimique
+- **Résultat** : <legerement modifié>
+- **Ce que nous avons vérifié** : <Nous avons verifié que le workflow n'a pas changé et que la logique derriere reste la meme>
+- **Ce que nous avons changé ou rejeté, et pourquoi** : <nous avons changer les couleurs et les positions car les couleurs ne correspondaient pas et le contraste ne tenait pas>
+
 ### 2026-11-22 : Moteur de règles de validation et intégration dans la boucle de vote (US-01, US-02, US-03)
 
 - **Demande (résumé fidèle)** : implémenter `src/capi/regles.py` (`evaluer_vote`, règles strict, médiane, moyenne, majorités) à partir de nos tests `tests/test_integration.py`, fournis comme spécification avec interdiction de les modifier ; puis brancher le moteur dans `partie.py` et `routes.py` (verdict après révélation, nouveau tour, fonctionnalité suivante, choix de la règle) et mettre à jour la page web.
@@ -34,6 +41,7 @@
 - **Ce que nous avons vérifié** : `py -m pytest` en local (92 tests réussis) ; CI verte (lien du run dans R2) ; lecture ligne à ligne de `regles.py` par le copilote.
 - **Ce que nous avons changé ou rejeté, et pourquoi** : nous avons gardé `test_integration.py` dans `tests/` parce qu'il contient les fonctions de nos CA.
 
+<<<<<<< HEAD
 ### 2026-12-19 : Export JSON, carte café, sauvegarde et reprise (sprint 2)
 
 - **Demande (résumé fidèle)** : export JSON final (règle jouée et difficulté de chaque fonctionnalité) ; carte café jouée par tous = pause et sauvegarde JSON ; reprise depuis le menu. Fichiers : `partie.py`, `routes.py`, `index.html`, `app.js`, `exemples/sauvegarde_exemple.json`.
@@ -41,6 +49,8 @@
 - **Ce que nous avons vérifié** : parcours complet dans le navigateur avec une carte café, téléchargement de la sauvegarde, reprise, export.
 - **Ce que nous avons changé ou rejeté, et pourquoi** : 
 
+=======
+>>>>>>> origin/main
 ## Bilan (à compléter en séance 4, 3 lignes)
 
 - Nombre d'entrées et de propositions rejetées ou corrigées : 

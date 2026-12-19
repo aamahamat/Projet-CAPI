@@ -1,8 +1,8 @@
 # ADR-02 : Décisions sur les règles de validation
 
-- **Date** : À COMPLÉTER (décisions prises en séance 2 et au sprint 2, rédigée en séance 4)
+- **Date** : 14/11/2026
 - **Statut** : acceptée
-- **Auteurs** : À COMPLÉTER (A et B du binôme B1-2)
+- **Auteurs** : Steve Zekeng & Abakar Mahamat
 - **Liens** : US-01 à US-03 (règles), `rendus/R2.md` (table de décision, lignes 1 à 8), CA-05.x et CA-06.x (café, sauvegarde, export), `tests/test_integration.py`
 
 ## Contexte

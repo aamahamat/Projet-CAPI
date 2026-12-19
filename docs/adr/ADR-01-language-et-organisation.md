@@ -1,7 +1,9 @@
 # ADR-01 : Choix du langage et de l'organisation du code
 
-- **Statut** : accepté
-- **Décision prise** : séance 1 (sprint 0). **Rédigée** : séance 4.
+- **Date** : xx/11/2026
+- **Statut** : acceptée
+- **Auteurs** : Steve Zekeng & Abakar Mahamat
+- **Liens** : `rendus/R0.md`, `rendus/R1.md`, `.github/workflows/ci.yml`, `README.md`
 
 ## Contexte
 
@@ -10,7 +12,18 @@ de jouer au planning poker (configuration, vote caché, révélation, règles de
 Le moteur de règles doit pouvoir être testé sans lancer l'interface, et le projet doit avoir une intégration continue.
 Nous sommes deux, avec un temps limité (5 séances de 2 h) et une interface qui doit donner envie de jouer.
 
+## Options envisagées
+
+| Option | Avantages / inconvénients |
+|---|---|
+| **Python + Flask + Bootstrap (retenue)** | Moteur testable seul avec pytest, interface soignée rapidement, ouvre la voie au mode distant. Inconvénient : état en mémoire. |
+| Python en console | Peu ergonomique, ne donne pas envie de jouer, et rend le mode distant (bonus) difficile. |
+| Java (Swing ou JavaFX) | Plus de code pour une interface soignée, et un outillage de test et de CI plus lourd pour le temps disponible. |
+| Application web entièrement en JavaScript | La logique de jeu serait mêlée à l'interface, donc plus difficile à tester seule. |
+
 ## Décision
+
+Nous retenons **Flask (Python) avec une interface web Bootstrap**, organisée en couches :
 
 - **Langage** : Python 3.
 - **Framework** : Flask, qui sert une page web et une petite API JSON (`/api/...`).
@@ -21,18 +34,10 @@ Nous sommes deux, avec un temps limité (5 séances de 2 h) et une interface qui
   - `src/capi/backlog.py` : chargement et validation du backlog JSON ;
   - `src/capi/routes.py`, `templates/`, `static/` : interface web.
 
-## Alternatives écartées
-
-| Alternative | Pourquoi nous ne l'avons pas retenue |
-|---|---|
-| Python en console | Peu ergonomique, ne donne pas envie de jouer, et rend le mode distant (bonus) difficile. |
-| Java (Swing ou JavaFX) | Plus de code pour une interface soignée, et un outillage de test et de CI plus lourd pour le temps disponible. |
-| Application web entièrement en JavaScript | La logique de jeu serait mêlée à l'interface, donc plus difficile à tester seule. |
-
 ## Conséquences
 
-- **Positif** : le moteur et l'état de la partie se testent directement avec pytest, sans serveur ni navigateur.
+- **Positives** : le moteur et l'état de la partie se testent directement avec pytest, sans serveur ni navigateur.
   La CI GitHub Actions lance ces tests et génère la documentation. Le mode web ouvre la voie au mode distant.
-- **Négatif** : l'état de la partie est gardé en mémoire (une seule salle, perdu au redémarrage du serveur).
+- **Négatives** (ce que nous acceptons de perdre) : l'état de la partie est gardé en mémoire (une seule salle, perdu au redémarrage du serveur).
   C'est pour cela que la sauvegarde JSON (carte café) est le seul moyen de reprendre une partie.
-- **À suivre** : si le mode distant est développé, l'état devra être stocké hors de la mémoire du processus.
+- **Ce qui nous ferait revenir sur cette décision** : le développement du mode distant, car l'état devrait alors être stocké hors de la mémoire du processus.
