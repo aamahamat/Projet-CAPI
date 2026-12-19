@@ -1,6 +1,6 @@
 # ADR-01 : Choix du langage et de l'organisation du code
 
-- **Date** : xx/11/2026
+- **Date** : 27/10/2026
 - **Statut** : acceptée
 - **Auteurs** : Steve Zekeng & Abakar Mahamat
 - **Liens** : `rendus/R0.md`, `rendus/R1.md`, `.github/workflows/ci.yml`, `README.md`
