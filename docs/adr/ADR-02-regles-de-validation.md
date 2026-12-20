@@ -2,7 +2,7 @@
 
 - **Date** : 14/11/2026
 - **Statut** : acceptée
-- **Auteurs** : Steve Zekeng & Abakar Mahamat
+- **Auteurs** : Binome **B1-2** (membres **A** et **B**)
 - **Liens** : US-01 à US-03 (règles), `rendus/R2.md` (table de décision, lignes 1 à 8), CA-05.x et CA-06.x (café, sauvegarde, export), `tests/test_integration.py`
 
 ## Contexte
