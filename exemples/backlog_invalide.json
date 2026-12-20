@@ -1,1 +1,7 @@
 
+{
+  "projet": "Bibliothèque en ligne",
+  "fonctionnalites": [
+    { "id": "F1" }
+  ]
+}
