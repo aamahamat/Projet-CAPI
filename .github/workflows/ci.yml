@@ -1,6 +1,8 @@
 name: CI
 
-# Lance les tests à chaque push, à chaque pull request et à chaque worklow_dispatch.
+# Lance les tests (et génère la documentation) à chaque push et pull request sur main,
+# ou à la main depuis l'onglet Actions (workflow_dispatch).
+
 on:
   push:
     branches: [main]
@@ -27,3 +29,16 @@ jobs:
 
       - name: Lancer les tests
         run: pytest -v
+
+      # Documentation générée à partir des docstrings du code (jamais commitée à la main).
+      # PYTHONPATH=src : le paquet capi se trouve dans le dossier src/.
+      - name: Générer la documentation
+        run: |
+          pip install pdoc
+          PYTHONPATH=src pdoc capi -o site
+
+      - name: Conserver la documentation (artefact du run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation
+          path: site

@@ -19,7 +19,7 @@ def test_us04_la_premiere_fonctionnalite_est_affichee(client):
 
 
 def test_us04_projet_et_id_sont_facultatifs(client):
-    rep = envoyer_backlog(client, {"fonctionnalites": [{"titre": "A"}, {"titre": "B"}]})
+    rep = envoyer_backlog(client, {"fonctionnalites": [{"titre": "S"}, {"titre": "A"}]})
     assert rep.status_code == 201
     etat = client.get("/api/etat").get_json()
     assert etat["projet"] is None
@@ -27,7 +27,7 @@ def test_us04_projet_et_id_sont_facultatifs(client):
 
 
 def test_us04_difficulte_deja_renseignee_est_acceptee(client):
-    rep = envoyer_backlog(client, {"fonctionnalites": [{"titre": "A", "difficulte": 5}]})
+    rep = envoyer_backlog(client, {"fonctionnalites": [{"titre": "S", "difficulte": 5}]})
     assert rep.status_code == 201
 
 
@@ -42,7 +42,7 @@ def test_us04_fichier_non_utf8(client):
 
 
 def test_us04_racine_pas_un_objet(client):
-    assert envoyer_backlog(client, [{"titre": "A"}]).status_code == 400
+    assert envoyer_backlog(client, [{"titre": "S"}]).status_code == 400
 
 
 def test_us04_fonctionnalites_absentes_vides_ou_mal_typees(client):
@@ -52,7 +52,7 @@ def test_us04_fonctionnalites_absentes_vides_ou_mal_typees(client):
 
 def test_us04_projet_de_mauvais_type(client):
     for projet in ("", "  ", 5):
-        contenu = {"projet": projet, "fonctionnalites": [{"titre": "A"}]}
+        contenu = {"projet": projet, "fonctionnalites": [{"titre": "S"}]}
         assert envoyer_backlog(client, contenu).status_code == 400, projet
 
 
@@ -69,14 +69,14 @@ def test_us04_titre_manquant_ou_vide(client):
 
 
 def test_us04_id_invalide_ou_en_double(client):
-    for ids in ([{"titre": "A", "id": ""}], [{"titre": "A", "id": 1}],
-                [{"titre": "A", "id": "F1"}, {"titre": "B", "id": "F1"}]):
+    for ids in ([{"titre": "S", "id": ""}], [{"titre": "S", "id": 1}],
+                [{"titre": "S", "id": "F1"}, {"titre": "A", "id": "F1"}]):
         assert envoyer_backlog(client, {"fonctionnalites": ids}).status_code == 400, ids
 
 
 def test_us04_difficulte_de_mauvais_type(client):
     for valeur in ("difficile", True, [1]):
-        contenu = {"fonctionnalites": [{"titre": "A", "difficulte": valeur}]}
+        contenu = {"fonctionnalites": [{"titre": "S", "difficulte": valeur}]}
         assert envoyer_backlog(client, contenu).status_code == 400, valeur
 
 

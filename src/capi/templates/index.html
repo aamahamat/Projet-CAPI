@@ -69,6 +69,19 @@
 
         <button type="submit" class="btn btn-primary btn-lg w-100">Valider les joueurs</button>
       </form>
+
+      {# Reprise d'une partie mise en pause par la carte café. #}
+      <form id="form-reprise" class="card-body p-4 border-top">
+        <h2 class="h5">Reprendre une partie sauvegardée</h2>
+        <p class="small text-body-secondary">
+          Chargez le fichier téléchargé lors de la pause café : la partie reprend là où elle s'était arrêtée.
+        </p>
+        <div class="input-group">
+          <input id="fichier-reprise" type="file" class="form-control" accept=".json,application/json"
+                 aria-label="Fichier de sauvegarde (.json)" required>
+          <button type="submit" class="btn btn-outline-primary">Reprendre</button>
+        </div>
+      </form>
     </section>
 
     <!-- ÉTAPE 2 : backlog -->
@@ -143,9 +156,25 @@
           <h2 class="h5 mb-3">Votes révélés</h2>
           <div id="resultats" class="cartes mb-4"></div>
           {# Verdict du moteur de règles : validé ou revote, avec le motif. #}
-          <div id="verdict" class="alert mb-3" role="status"></div>
-          <div class="d-grid">
-            <button id="continuer" type="button" class="btn btn-primary btn-lg"></button>
+          <div id="bloc-verdict">
+            <div id="verdict" class="alert mb-3" role="status"></div>
+            <div class="d-grid">
+              <button id="continuer" type="button" class="btn btn-primary btn-lg"></button>
+            </div>
+          </div>
+
+          {# Carte café jouée par tout le monde : pas de verdict, on sauvegarde la partie. #}
+          <div id="bloc-pause" hidden>
+            <div class="alert alert-info mb-3" role="status">
+              ☕ Tous les joueurs ont joué café : la partie est en pause.
+              Téléchargez la sauvegarde, vous pourrez la recharger depuis le menu pour reprendre.
+            </div>
+            <div class="d-grid gap-2">
+              <a id="telecharger-sauvegarde" href="/api/sauvegarde" download class="btn btn-warning btn-lg">
+                Télécharger la sauvegarde
+              </a>
+              <button id="vers-menu" type="button" class="btn btn-outline-secondary">Aller au menu</button>
+            </div>
           </div>
         </div>
       </div>
@@ -156,7 +185,10 @@
         <div class="card-body p-4">
           <h2 class="h4">🎉 Backlog entièrement estimé</h2>
           <p class="text-body-secondary">Voici la difficulté retenue pour chaque fonctionnalité.</p>
-          <ul id="recap" class="list-group"></ul>
+          <ul id="recap" class="list-group mb-4"></ul>
+          <div class="d-grid">
+            <a href="/api/export" download class="btn btn-success btn-lg">Télécharger l'export JSON</a>
+          </div>
         </div>
       </div>
 

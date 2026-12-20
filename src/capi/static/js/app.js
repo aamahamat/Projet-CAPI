@@ -12,7 +12,7 @@
 */
 "use strict";
 
-/* ============================ 1. Constantes et état ============================ */
+/* 1. Constantes et état */
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
 const DUREE_ALERTE_MS = 4000;
@@ -39,7 +39,7 @@ const symbole = (carte) => (carte === "cafe" ? "☕" : String(carte));
 const libelleCarte = (carte) => (carte === "cafe" ? "café" : String(carte));
 const libelleRegle = (nom) => LIBELLES_REGLES[nom] ?? nom;
 
-/* ============================ 2. Utilitaires ============================ */
+/* 2. Utilitaires */
 
 /** Affiche un message flottant qui disparaît tout seul. */
 function afficherAlerte(texte, succes) {
@@ -54,7 +54,7 @@ function afficherAlerte(texte, succes) {
 
 /**
  * Appelle l'API. Affiche l'erreur du serveur le cas échéant et renvoie true si tout va bien.
- * `messageSucces` : texte à montrer en cas de succès (null = ne rien afficher).
+ * "messageSucces" : texte à montrer en cas de succès (null = ne rien afficher).
  */
 async function appel(url, options, messageSucces = null) {
   try {
@@ -87,7 +87,7 @@ async function rafraichir() {
   afficher();
 }
 
-/* ============================ 3. Étapes et stepper ============================ */
+/* 3. Étapes et stepper  */
 
 /** Étape la plus avancée accessible : joueurs, puis backlog, puis vote. */
 function etapeMax() {
@@ -128,7 +128,7 @@ $("stepper").addEventListener("click", (evenement) => {
   afficher();
 });
 
-/* ============================ 4. Étape 1 : joueurs ============================ */
+/* 4. Étape 1 : joueurs */
 
 /** Nombre de joueurs saisi, ramené entre le min et le max du champ. */
 function nombreSaisi() {
@@ -220,7 +220,22 @@ $("form-joueurs").addEventListener("submit", async (evenement) => {
   await rafraichir();
 });
 
-/* ============================ 5. Étape 2 : backlog ============================ */
+/** Reprise d'une partie sauvegardée (pause café) : on repart directement sur l'écran de vote. */
+$("form-reprise").addEventListener("submit", async (evenement) => {
+  evenement.preventDefault();
+  const fichier = $("fichier-reprise").files[0];
+  if (!fichier) return;
+  const formulaire = new FormData();
+  formulaire.append("fichier", fichier);
+
+  const ok = await appel("/api/reprise", { method: "POST", body: formulaire }, "Partie reprise.");
+  if (!ok) return;
+  etapeForcee = null;
+  joueurActif = null;
+  await rafraichir();
+});
+
+/*5. Étape 2 : backlog  */
 
 $("form-backlog").addEventListener("submit", async (evenement) => {
   evenement.preventDefault();
@@ -235,7 +250,7 @@ $("form-backlog").addEventListener("submit", async (evenement) => {
   await rafraichir();
 });
 
-/* ============================ 6. Étape 3 : vote et révélation ============================ */
+/* 6. Étape 3 : vote et révélation  */
 
 function premierSansVote() {
   return etat.joueurs.find((joueur) => !joueur.a_vote)?.nom ?? null;
@@ -366,7 +381,11 @@ function dessinerResultats() {
   const zone = $("resultats");
   zone.replaceChildren();
   if (!etat.revele) return;
-  dessinerVerdict();
+
+  // Pause café : pas de verdict, on propose la sauvegarde. Sinon : verdict du moteur.
+  $("bloc-pause").hidden = !etat.pause;
+  $("bloc-verdict").hidden = etat.pause;
+  if (!etat.pause) dessinerVerdict();
 
   for (const [nom, carte] of Object.entries(etat.votes)) {
     const bloc = document.createElement("div");
@@ -408,6 +427,12 @@ $("reveler").addEventListener("click", async () => {
   if (ok) await rafraichir();
 });
 
+/** Depuis l'écran de pause : retour au menu (étape 1) pour reprendre une sauvegarde. */
+$("vers-menu").addEventListener("click", () => {
+  etapeForcee = 1;
+  afficher();
+});
+
 /** Après la révélation : fonctionnalité suivante si validée, sinon nouveau tour. */
 $("continuer").addEventListener("click", async () => {
   const valide = etat.resultat.valide;
@@ -421,7 +446,7 @@ $("continuer").addEventListener("click", async () => {
   await rafraichir();
 });
 
-/* ============================ 7. Thème et démarrage ============================ */
+/* 7. Thème et démarrage */
 
 $("theme-toggle").addEventListener("click", () => {
   const racine = document.documentElement;
