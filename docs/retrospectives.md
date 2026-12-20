@@ -49,7 +49,7 @@ Conclusion sur l'estimation en difficulté (2 lignes) : …
 
 ### 2. Une pratique
 
-Parmi la programmation par paires, les tests écrits avant le code, l'intégration continue et la revue croisée : **laquelle vous a été la plus utile, laquelle vous a le plus gênés ?** Pourquoi, avec un exemple précis de votre projet (3 lignes) : …
+Parmi la programmation par paires, les tests écrits avant le code, l'intégration continue et la revue croisée : **laquelle vous a été la plus utile, laquelle vous a le plus gênés ?** Pourquoi, avec un exemple précis de votre projet (3 lignes) : Les tests ecrits avant le code car ils nous permettaient de confirmer que nous avions bel et bien compris et apprehender le sujet avant de se lancer dans l'implementation.
 
 ### 3. L'IA
 
