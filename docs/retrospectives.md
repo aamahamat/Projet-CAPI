@@ -4,11 +4,9 @@
 
 ### Faits
 
-> Rappel de R1 : US-01 = 8 points, US-02 = 5 points, US-03 = 3 points. Vérifiez dans l'historique Git quelles US sont réellement terminées.
-
-| US prévues | US terminées | Points prévus | Points réalisés (vélocité) |
-|---|---|---|---|
-| … | … | … | … |
+US prévues | US terminées | Points prévus | Points réalisés (vélocité) |
+|---|---|---|---|---|
+| US-01, US-02, US-03 | US-01, US-02, US-03 | 16 | 16 |
 
 ### Start / Stop / Continue
 
@@ -16,26 +14,24 @@ Chacun écrit **seul 1 idée par colonne**, puis mise en commun.
 
 | Start (commencer à faire) | Stop (arrêter de faire) | Continue (continuer à faire) |
 |---|---|---|
-| … | … | … |
-| … | … | … |
+| Remplir `AI_LOG.md` au fil de l'eau, à chaque usage de l'IA (nous l'oublions). Ouvrir une PR par US dès le début de la séance. | Perdre du temps sur l'écriture des tests. | La rotation pilote/copilote. La CI qui lance les tests à chaque push. |
 
 ### Actions pour le sprint suivant (2 maximum)
 
 | # | Action concrète et vérifiable | Comment saura-t-on qu'elle a été faite ? |
 |---|---|---|
-| 1 | … | … |
-| 2 | … | … |
+| 1 | Ajouter l'entrée d'`AI_LOG.md` dans le même commit que le code produit avec l'IA. | Chaque PR qui touche du code généré contient une modification d'`AI_LOG.md` citant l'US. |
+| 2 | Ouvrir une PR (en brouillon) par US avant le premier commit de la fonctionnalité. | La date d'ouverture de la PR précède celle du premier commit `feat(US-xx)`. |
 
 ### Réponses aux issues reçues
 
 | Issue (lien) | Notre réponse (traitée, planifiée ou refusée, et pourquoi) |
 |---|---|
-| … | … |
-| … | … |
+| Aucune issue reçue à ce jour (onglet Issues du dépôt vide). | Sans objet. |
 
 ### Intégration continue
 
-Lien du run de CI (étape « Générer la documentation », artefact `documentation`) : …
+Lien du run de CI (étape « Générer la documentation », artefact `documentation`) : https://github.com/aamahamat/Projet-CAPI/pull/5 
 
 ---
 
@@ -57,6 +53,6 @@ Parmi la programmation par paires, les tests écrits avant le code, l'intégrati
 
 ### 3. L'IA
 
-- Tâches où elle a fait gagner du temps, et tâches où elle en a fait perdre (d'après `AI_LOG.md`) : …
-- Nombre de propositions rejetées ou corrigées : …
-- Ce que nous ferions différemment : …
+- Tâches où elle a fait gagner du temps, et tâches où elle en a fait perdre (d'après `AI_LOG.md`) : Workflow planning Poker
+- Nombre de propositions rejetées ou corrigées : 3
+- Ce que nous ferions différemment : 
