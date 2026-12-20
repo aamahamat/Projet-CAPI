@@ -47,7 +47,7 @@
 - **Demande (résumé fidèle)** : export JSON final (règle jouée et difficulté de chaque fonctionnalité) ; carte café jouée par tous = pause et sauvegarde JSON ; reprise depuis le menu. Fichiers : `partie.py`, `routes.py`, `index.html`, `app.js`, `exemples/sauvegarde_exemple.json`.
 - **Résultat** : accepté
 - **Ce que nous avons vérifié** : parcours complet dans le navigateur avec une carte café, téléchargement de la sauvegarde, reprise, export.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : 
+- **Ce que nous avons changé ou rejeté, et pourquoi** : certains bouts de codes trop long et trop complexes, on avait la peine a assimiler ou comprendre
 
 =======
 >>>>>>> origin/main
