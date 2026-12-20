@@ -2,7 +2,7 @@
 
 - **Date** : 27/10/2026
 - **Statut** : acceptée
-- **Auteurs** : Steve Zekeng & Abakar Mahamat
+- **Auteurs** : Binome **B1-2** (membres **A** et **B**)
 - **Liens** : `rendus/R0.md`, `rendus/R1.md`, `.github/workflows/ci.yml`, `README.md`
 
 ## Contexte
